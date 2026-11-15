@@ -221,7 +221,7 @@ export default async function AdminOverviewPage() {
         </div>
       </section>
 
-      <div className="grid grid-cols-1 xl:grid-cols-[1.45fr,0.95fr] gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-[1.45fr_0.95fr] gap-5">
         <Card
           padding={false}
           className="overflow-hidden"

@@ -210,7 +210,7 @@ export default async function AdminStoresPage({
           method="get"
           className="rounded-2xl border border-neutral-200 bg-neutral-50/70 p-4"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.4fr,0.9fr,0.9fr,0.9fr,0.9fr] gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.4fr_0.9fr_0.9fr_0.9fr_0.9fr] gap-3">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
               <input

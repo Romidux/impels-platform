@@ -25,7 +25,7 @@ export default function AdminOverviewLoading() {
       </section>
 
       {/* Two-column grid skeleton */}
-      <div className="grid grid-cols-1 xl:grid-cols-[1.45fr,0.95fr] gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-[1.45fr_0.95fr] gap-5">
         {/* Alerts card */}
         <div className="rounded-2xl border border-neutral-200 bg-white overflow-hidden">
           <div className="px-6 py-4 border-b border-neutral-100 flex items-center gap-3">

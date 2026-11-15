@@ -396,7 +396,7 @@ export default async function AdminStoreDetailPage({
         ))}
       </section>
 
-      <div className="grid grid-cols-1 xl:grid-cols-[0.92fr,1.08fr] gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-[0.92fr_1.08fr] gap-5">
         <Card
           className="overflow-hidden"
           header={{
@@ -408,7 +408,7 @@ export default async function AdminStoreDetailPage({
             {operationalItems.map((item, index) => (
               <div
                 key={item.label}
-                className={`grid grid-cols-[minmax(0,1fr),auto] items-start gap-4 ${
+                className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 ${
                   index === 0 ? "pt-0" : "pt-4"
                 } ${index === operationalItems.length - 1 ? "pb-0" : "pb-4"}`}
               >
@@ -533,7 +533,7 @@ export default async function AdminStoreDetailPage({
               return (
                 <div
                   key={order.id}
-                  className="grid grid-cols-1 gap-3 px-6 py-4 transition-colors hover:bg-neutral-50/80 sm:grid-cols-[minmax(0,1.45fr),auto,auto] sm:items-center"
+                  className="grid grid-cols-1 gap-3 px-6 py-4 transition-colors hover:bg-neutral-50/80 sm:grid-cols-[minmax(0,1.45fr)_auto_auto] sm:items-center"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-neutral-100 text-sm font-bold text-neutral-600">
