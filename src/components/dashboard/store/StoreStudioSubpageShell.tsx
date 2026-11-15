@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { StoreStudioDesktopPreview, StoreStudioMobilePreview } from "./StoreStudioPreview";
+import { getStoreStudioData } from "@/app/dashboard/store/_lib/getStoreStudioData";
 
-export function StoreStudioSubpageShell({
+export async function StoreStudioSubpageShell({
   title,
   subtitle,
   slug,
@@ -13,6 +14,10 @@ export function StoreStudioSubpageShell({
   slug: string;
   children: React.ReactNode;
 }) {
+  /* No es una segunda consulta: getStoreStudioData está en cache() y la página
+     que usa este marco ya lo llamó en el mismo pedido. */
+  const { previewKey } = await getStoreStudioData();
+
   return (
     <div className="flex flex-col gap-6 animate-fade-in">
       {/* Header */}
@@ -33,13 +38,21 @@ export function StoreStudioSubpageShell({
         </div>
       </div>
 
-      <div className="grid min-h-0 grid-cols-1 gap-6 xl:grid-cols-[1fr,360px]">
+      {/* En Tailwind 4 los espacios de un valor arbitrario van con guion bajo.
+          Antes las dos columnas estaban separadas por una coma, que Tailwind 3
+          convertía en espacio y Tailwind 4 ya no: el CSS resultante no era
+          válido, el navegador lo descartaba y la grilla quedaba en una sola
+          columna, con la vista previa caída al fondo de la página.
+
+          (La clase vieja no se escribe acá a propósito: Tailwind lee también
+          los comentarios y la volvería a generar.) */}
+      <div className="grid min-h-0 grid-cols-1 gap-6 xl:grid-cols-[1fr_360px]">
         <div className="min-w-0 space-y-6">
           {children}
-          <StoreStudioMobilePreview slug={slug} />
+          <StoreStudioMobilePreview slug={slug} previewKey={previewKey} />
         </div>
 
-        <StoreStudioDesktopPreview slug={slug} />
+        <StoreStudioDesktopPreview slug={slug} previewKey={previewKey} />
       </div>
     </div>
   );

@@ -25,7 +25,10 @@ export async function generateMetadata({
   const ogImage = branding?.logo_url || `${origin}/og-fallback.png`;
 
   return {
-    title: `${store.name} | Tienda Online`,
+    /* `absolute` saca al título de la plantilla del layout raíz
+       ("%s | Impels Commerce"). Sin esto, la pestaña de la tienda de cada
+       comerciante terminaba con el nombre de la plataforma. */
+    title: { absolute: `${store.name} | Tienda Online` },
     description: store.description || `Bienvenido a la tienda online de ${store.name}`,
     openGraph: {
       title: `${store.name} | Tienda Online`,

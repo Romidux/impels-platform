@@ -44,7 +44,8 @@ export default async function StoreHubPage({
     redirect(tabRedirects[requestedTab]);
   }
 
-  const { store, settings, branding, sections } = await getStoreStudioData();
+  const { store, settings, branding, sections, previewKey } =
+    await getStoreStudioData();
   const storeUrl = getStoreUrl(store.slug);
 
   const heroReady = Boolean(settings?.hero_title || settings?.hero_subtitle);
@@ -200,9 +201,11 @@ export default async function StoreHubPage({
         </div>
       </div>
 
-      <StoreStudioMobilePreview slug={store.slug} />
+      <StoreStudioMobilePreview slug={store.slug} previewKey={previewKey} />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr,360px]">
+      {/* Columnas separadas por guion bajo, no por coma: ver la nota en
+          StoreStudioSubpageShell. */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px]">
         {/* Section links */}
         <div className="space-y-3">
           {sectionStatus.map((item) => {
@@ -242,7 +245,7 @@ export default async function StoreHubPage({
           })}
         </div>
 
-        <StoreStudioDesktopPreview slug={store.slug} />
+        <StoreStudioDesktopPreview slug={store.slug} previewKey={previewKey} />
       </div>
     </div>
   );

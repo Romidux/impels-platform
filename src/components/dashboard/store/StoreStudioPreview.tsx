@@ -1,6 +1,20 @@
 import { Eye, ChevronDown } from "lucide-react";
 
-export function StoreStudioMobilePreview({ slug }: { slug: string }) {
+/* `previewKey` es la huella del contenido de la tienda (ver getStoreStudioData).
+   Va como `key` del iframe para que se recargue solo después de guardar.
+
+   `loading="lazy"` importa más de lo que parece: las dos vistas previas están
+   siempre en la página y una de las dos está oculta según el ancho. Un iframe
+   oculto sin lazy se carga igual, así que cada pantalla de "Mi Tienda" pedía la
+   tienda entera dos veces. */
+
+export function StoreStudioMobilePreview({
+  slug,
+  previewKey,
+}: {
+  slug: string;
+  previewKey?: string;
+}) {
   return (
     <div className="xl:hidden">
       <details className="overflow-hidden rounded-[28px] border border-neutral-200 bg-white shadow-sm">
@@ -10,7 +24,7 @@ export function StoreStudioMobilePreview({ slug }: { slug: string }) {
               Vista previa
             </p>
             <p className="mt-1 text-sm font-medium text-neutral-900">
-              Revisa como se ve tu tienda
+              Revisa cómo se ve tu tienda
             </p>
           </div>
           <div className="flex items-center gap-2 text-neutral-400">
@@ -21,16 +35,13 @@ export function StoreStudioMobilePreview({ slug }: { slug: string }) {
 
         <div className="border-t border-neutral-100 p-3">
           <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50">
-            <div className="flex items-center justify-center border-b border-neutral-200 bg-white px-4 py-3">
-              <span className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-2xs font-medium uppercase tracking-[0.18em] text-neutral-500">
-                Preview mobile
-              </span>
-            </div>
             <div className="h-[420px] bg-white">
               <iframe
+                key={previewKey}
                 src={`/store/${slug}`}
+                loading="lazy"
                 className="h-full w-full border-none"
-                title="Storefront Preview Mobile"
+                title="Vista previa de la tienda"
               />
             </div>
           </div>
@@ -40,7 +51,13 @@ export function StoreStudioMobilePreview({ slug }: { slug: string }) {
   );
 }
 
-export function StoreStudioDesktopPreview({ slug }: { slug: string }) {
+export function StoreStudioDesktopPreview({
+  slug,
+  previewKey,
+}: {
+  slug: string;
+  previewKey?: string;
+}) {
   return (
     <aside className="hidden xl:block">
       <div className="sticky top-24 overflow-hidden rounded-[30px] border border-neutral-200 bg-white shadow-sm">
@@ -49,22 +66,26 @@ export function StoreStudioDesktopPreview({ slug }: { slug: string }) {
             Vista previa
           </p>
           <p className="mt-1 text-sm font-medium text-neutral-900">
-            Asi se vera tu tienda
+            Así se verá tu tienda
           </p>
         </div>
 
         <div className="px-4 pb-4">
           <div className="mt-4 overflow-hidden rounded-[28px] border border-neutral-200 bg-neutral-50">
+            {/* La columna mide 360px, así que la tienda se dibuja con su diseño
+                de celular. La etiqueta decía "Preview desktop". */}
             <div className="flex items-center justify-center border-b border-neutral-200 bg-white px-4 py-3">
               <span className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-2xs font-medium uppercase tracking-[0.18em] text-neutral-500">
-                Preview desktop
+                Vista en celular
               </span>
             </div>
             <div className="h-[640px] bg-white">
               <iframe
+                key={previewKey}
                 src={`/store/${slug}`}
+                loading="lazy"
                 className="h-full w-full border-none"
-                title="Storefront Preview"
+                title="Vista previa de la tienda en celular"
               />
             </div>
           </div>
